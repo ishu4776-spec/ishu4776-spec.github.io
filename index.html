@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="naver-site-verification" content="aec8a655bffe53edbf1350fb58427ded29abf008">
+  <title>차계산랩 · 자동차 세금 계산기 허브</title>
+  <meta name="description" content="자동차세 연납·취득세·신차 할부 계산기와 자동차 세금 가이드를 제공하는 차계산랩의 공식 허브 페이지입니다.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ishu4776-spec.github.io/">
+  <meta name="theme-color" content="#2563eb">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --radius-lg: 20px;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+      --maxw: 880px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .shell {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+      flex: 1;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .top .name { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 5.2vw, 40px);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+    .lead {
+      margin: 0 0 36px;
+      color: var(--ink-2);
+      font-size: clamp(16px, 2.5vw, 18px);
+      max-width: 620px;
+    }
+
+    .card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card .eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .card .go {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-strong);
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .tile {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      color: inherit;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s ease;
+    }
+    .tile:hover { text-decoration: none; border-color: var(--accent); }
+    .tile strong { display: block; font-size: 16.5px; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .tile span { display: block; color: var(--muted); font-size: 14px; }
+
+    footer {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px 20px 32px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 560px) {
+      .shell { padding: 36px 16px 28px; }
+      .top { margin-bottom: 28px; }
+      .card { padding: 22px 18px; }
+      .links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="top">
+      <span class="mark" aria-hidden="true">차</span>
+      <span class="name">차계산랩</span>
+    </div>
+
+    <h1>자동차 세금, 3분 만에<br>계산 끝.</h1>
+    <p class="lead">2027년 기준 자동차세 연납 공제액, 신차 취득세, 신차 할부 월 납입금을 법령 기준으로 바로 계산해 보세요. 가입 없이 무료로 이용할 수 있습니다.</p>
+
+    <a class="card" href="https://ishu4776-spec.github.io/ssang-cip/">
+      <span class="eyebrow">무료 계산기</span>
+      <h2>차계산랩 — 자동차세 연납·취득세·신차 할부 계산기</h2>
+      <p>차량 유형과 배기량, 등록 연월만 입력하면 예상 세금과 할부 월 납입금이 즉시 계산됩니다. 모든 계산은 브라우저에서만 이루어지고 서버에 저장하지 않습니다.</p>
+      <span class="go">계산기 열기 →</span>
+    </a>
+
+    <div class="links">
+      <a class="tile" href="https://ishu4776-spec.github.io/ssang-cip/blog/">
+        <strong>가이드 블로그</strong>
+        <span>자동차 세금·연납·할부 가이드 모아보기</span>
+      </a>
+      <a class="tile" href="https://ishu4776-spec.github.io/ssang-cip/about.html">
+        <strong>서비스 소개</strong>
+        <span>차계산랩이 만드는 것과 기준</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p style="margin:0;">© 차계산랩 · 계산 결과는 참고용 추정치이며 실제 세액과 다를 수 있습니다.</p>
+  </footer>
+</body>
+</html>
